@@ -1,0 +1,20 @@
+name: Fork Actions Diagnostic
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, fix/ci-dispatch-diagnostic]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.repository == 'sarjukathiriya-creator/Flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Confirm runner execution
+        run: echo 'Flow fork Actions runner is working'
